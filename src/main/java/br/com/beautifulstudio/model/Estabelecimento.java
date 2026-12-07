@@ -1,0 +1,2 @@
+package br.com.beautifulstudio.model;
+public record Estabelecimento(String nome, byte[] logo) { public Estabelecimento {logo=logo==null?null:logo.clone();} public byte[] logo(){return logo==null?null:logo.clone();}}

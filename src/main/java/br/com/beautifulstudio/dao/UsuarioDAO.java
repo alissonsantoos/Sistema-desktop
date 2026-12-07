@@ -1,0 +1,9 @@
+package br.com.beautifulstudio.dao;
+import br.com.beautifulstudio.config.Database;import java.util.*;
+public class UsuarioDAO {
+ public List<Object[]> listar()throws Exception{var out=new ArrayList<Object[]>();try(var c=Database.open();var s=c.createStatement();var r=s.executeQuery("SELECT id,nome,email,perfil,ativo FROM usuarios ORDER BY id")){while(r.next())out.add(new Object[]{r.getLong(1),r.getString(2),r.getString(3),r.getString(4),r.getInt(5)==1?"Ativo":"Inativo"});}return out;}
+ public void criar(String n,String e,String h,String p)throws Exception{try(var c=Database.open();var s=c.prepareStatement("INSERT INTO usuarios(nome,email,senha_hash,perfil) VALUES(?,?,?,?)")){s.setString(1,n);s.setString(2,e);s.setString(3,h);s.setString(4,p);s.executeUpdate();}}
+ public void ativo(long id,boolean ativo)throws Exception{try(var c=Database.open();var s=c.prepareStatement("UPDATE usuarios SET ativo=? WHERE id=? AND perfil<>'ADMIN'")){s.setInt(1,ativo?1:0);s.setLong(2,id);if(s.executeUpdate()!=1)throw new IllegalArgumentException("Não é possível desativar administrador.");}}
+ public void editar(long id,String nome,String email,String perfil)throws Exception{try(var c=Database.open();var s=c.prepareStatement("UPDATE usuarios SET nome=?,email=?,perfil=? WHERE id=? AND (perfil<>'ADMIN' OR ?='ADMIN')")){s.setString(1,nome);s.setString(2,email);s.setString(3,perfil);s.setLong(4,id);s.setString(5,perfil);if(s.executeUpdate()!=1)throw new IllegalArgumentException("Administrador não pode perder seu perfil.");}}
+ public void redefinir(long id,String hash)throws Exception{try(var c=Database.open();var s=c.prepareStatement("UPDATE usuarios SET senha_hash=? WHERE id=? AND perfil<>'ADMIN'")){s.setString(1,hash);s.setLong(2,id);if(s.executeUpdate()!=1)throw new IllegalArgumentException("Use Segurança para alterar a senha do administrador.");}}
+}

@@ -1,0 +1,3 @@
+package br.com.beautifulstudio.repository;
+import br.com.beautifulstudio.model.*;
+public interface StudioRepository {void alterarSenha(String email,String anterior,String novo) throws Exception; void alterarNome(String email,String nome) throws Exception; boolean vazio() throws Exception; void criarAdmin(String email,String hash) throws Exception; String[] credencial(String email) throws Exception; Estabelecimento identidade() throws Exception; void salvar(Estabelecimento e) throws Exception;}

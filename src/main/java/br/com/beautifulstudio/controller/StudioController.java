@@ -1,0 +1,3 @@
+package br.com.beautifulstudio.controller;
+import br.com.beautifulstudio.service.*;import br.com.beautifulstudio.model.*;
+public record StudioController(StudioService service){public CadastroService cadastros(){return new CadastroService(new br.com.beautifulstudio.dao.CadastroDAO(),service);}public boolean primeiro()throws Exception{return service.primeiro();}public void criar(String e,char[] s)throws Exception{service.criar(e,s);}public boolean entrar(String e,char[] s)throws Exception{return service.entrar(e,s);}public void sair(){service.sair();}public Estabelecimento identidade()throws Exception{return service.identidade();}public void salvar(String n,byte[] l)throws Exception{service.salvar(n,l);}}

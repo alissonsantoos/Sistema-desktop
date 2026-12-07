@@ -1,0 +1,3 @@
+package br.com.beautifulstudio.controller;
+import br.com.beautifulstudio.service.CadastroService;import br.com.beautifulstudio.model.Cadastro;import java.util.List;
+public record CadastroController(CadastroService service){public List<Cadastro> listar(Cadastro.Tipo t,String b,boolean l)throws Exception{return service.listar(t,b,l);}public void salvar(Cadastro.Tipo t,long id,String n,String d,String v,String email,String nascimento,String cargo,String salario,String cpf)throws Exception{service.salvar(t,id,n,d,v,email,nascimento,cargo,salario,cpf);}public void excluir(Cadastro.Tipo t,long id,boolean r)throws Exception{service.excluir(t,id,r);}}

@@ -1,0 +1,11 @@
+package br.com.beautifulstudio.dao;
+import br.com.beautifulstudio.config.Database; import br.com.beautifulstudio.model.*; import br.com.beautifulstudio.repository.*;
+public class StudioDAO implements StudioRepository {
+ public void alterarSenha(String email,String anterior,String novo)throws Exception{try(var c=Database.open();var s=c.prepareStatement("UPDATE usuarios SET senha_hash=? WHERE email=? AND senha_hash=? AND ativo=1")){s.setString(1,novo);s.setString(2,email);s.setString(3,anterior);if(s.executeUpdate()!=1)throw new IllegalArgumentException("Não foi possível alterar a senha.");}}
+ public void alterarNome(String email,String nome)throws Exception{try(var c=Database.open();var s=c.prepareStatement("UPDATE usuarios SET nome=? WHERE email=? AND ativo=1")){s.setString(1,nome);s.setString(2,email);if(s.executeUpdate()!=1)throw new IllegalArgumentException("Não foi possível salvar o nome.");}}
+ public boolean vazio() throws Exception {try(var c=Database.open();var s=c.createStatement();var r=s.executeQuery("SELECT count(*) FROM usuarios")){return r.getInt(1)==0;}}
+ public void criarAdmin(String email,String hash) throws Exception {try(var c=Database.open();var s=c.prepareStatement("INSERT INTO usuarios(email,senha_hash,perfil) SELECT ?,?,'ADMIN' WHERE NOT EXISTS(SELECT 1 FROM usuarios)")){s.setString(1,email);s.setString(2,hash);if(s.executeUpdate()!=1)throw new IllegalStateException("Administrador já existe.");}}
+ public String[] credencial(String email) throws Exception {try(var c=Database.open();var s=c.prepareStatement("SELECT senha_hash,perfil,nome FROM usuarios WHERE email=? AND ativo=1")){s.setString(1,email);try(var r=s.executeQuery()){return r.next()?new String[]{r.getString(1),r.getString(2),r.getString(3)}:null;}}}
+ public Estabelecimento identidade() throws Exception {try(var c=Database.open();var s=c.createStatement();var r=s.executeQuery("SELECT nome,logo FROM estabelecimento WHERE id=1")){if(!r.next())throw new IllegalStateException();return new Estabelecimento(r.getString(1),r.getBytes(2));}}
+ public void salvar(Estabelecimento e) throws Exception {try(var c=Database.open();var s=c.prepareStatement("UPDATE estabelecimento SET nome=?,logo=? WHERE id=1")){s.setString(1,e.nome());s.setBytes(2,e.logo());s.executeUpdate();}}
+}
